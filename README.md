@@ -1,98 +1,51 @@
-**Note**: This is a development/staging branch for 1.0.0
+![validity-lib core library for Validity network data](assets/validity-wallet-desktop-staking-download-app-banner.png)
 
-Bitcore Library
-=======
+# validity-lib
 
-[![NPM Package](https://img.shields.io/npm/v/bitcore-lib.svg?style=flat-square)](https://www.npmjs.org/package/bitcore-lib)
-[![Build Status](https://img.shields.io/travis/bitpay/bitcore-lib.svg?branch=master&style=flat-square)](https://travis-ci.org/bitpay/bitcore-lib)
-[![Coverage Status](https://img.shields.io/coveralls/bitpay/bitcore-lib.svg?style=flat-square)](https://coveralls.io/r/bitpay/bitcore-lib)
+Core library for working with Validity network data and wallet files. The downloads below are the companion Validity Wallet desktop app.
 
-A pure and powerful JavaScript Bitcoin library.
+<p align="center"><a href="https://github.com/validitycoin/validity-wallet/blob/HEAD/LICENSE"><img src="assets/badge-license.svg" alt="License"></a> <a href="https://github.com/validitycoin/validity-wallet/releases/latest"><img src="assets/badge-release.svg" alt="Release"></a></p>
 
-## Principles
+## Downloads - v13.2.1.1
 
-Bitcoin is a powerful new peer-to-peer platform for the next generation of financial technology. The decentralized nature of the Bitcoin network allows for highly resilient bitcoin infrastructure, and the developer community needs reliable, open-source tools to implement bitcoin apps and services.
+<p align="center"><a href="https://github.com/validitycoin/validity-wallet/releases/latest/download/validity-wallet-v13.2.1.1-windows.exe"><img src="assets/download-windows.svg" alt="Download Windows"></a> <a href="https://github.com/validitycoin/validity-wallet/releases/latest/download/validity-wallet-v13.2.1.1-macos.dmg"><img src="assets/download-macos.svg" alt="Download macOS"></a> <a href="https://github.com/validitycoin/validity-wallet/releases/latest/download/validity-wallet-v13.2.1.1-linux.zip"><img src="assets/download-linux.svg" alt="Download Linux"></a></p>
 
-## Get Started
-
-```
-npm install bitcore-lib
-```
-
-```
-bower install bitcore-lib
-```
-
-## Documentation
-
-The complete docs are hosted here: [bitcore documentation](http://bitcore.io/guide/). There's also a [bitcore API reference](http://bitcore.io/api/) available generated from the JSDocs of the project, where you'll find low-level details on each bitcore utility.
-
-- [Read the Developer Guide](http://bitcore.io/guide/)
-- [Read the API Reference](http://bitcore.io/api/)
-
-To get community assistance and ask for help with implementation questions, please use our [community forums](https://forum.bitcore.io/).
-
-## Examples
-
-* [Generate a random address](https://github.com/bitpay/bitcore-lib/blob/master/docs/examples.md#generate-a-random-address)
-* [Generate a address from a SHA256 hash](https://github.com/bitpay/bitcore-lib/blob/master/docs/examples.md#generate-a-address-from-a-sha256-hash)
-* [Import an address via WIF](https://github.com/bitpay/bitcore-lib/blob/master/docs/examples.md#import-an-address-via-wif)
-* [Create a Transaction](https://github.com/bitpay/bitcore-lib/blob/master/docs/examples.md#create-a-transaction)
-* [Sign a Bitcoin message](https://github.com/bitpay/bitcore-lib/blob/master/docs/examples.md#sign-a-bitcoin-message)
-* [Verify a Bitcoin message](https://github.com/bitpay/bitcore-lib/blob/master/docs/examples.md#verify-a-bitcoin-message)
-* [Create an OP RETURN transaction](https://github.com/bitpay/bitcore-lib/blob/master/docs/examples.md#create-an-op-return-transaction)
-* [Create a 2-of-3 multisig P2SH address](https://github.com/bitpay/bitcore-lib/blob/master/docs/examples.md#create-a-2-of-3-multisig-p2sh-address)
-* [Spend from a 2-of-2 multisig P2SH address](https://github.com/bitpay/bitcore-lib/blob/master/docs/examples.md#spend-from-a-2-of-2-multisig-p2sh-address)
+| Platform | Requirements | File |
+| --- | --- | --- |
+| <img src="assets/platform-windows.svg" alt="platform Windows"> | Windows 10 (1909) or later, 64-bit | [`validity-wallet-v13.2.1.1-windows.exe`](https://github.com/validitycoin/validity-wallet/releases/latest/download/validity-wallet-v13.2.1.1-windows.exe) |
+| <img src="assets/platform-macos.svg" alt="platform macOS"> | macOS 12 or later | [`validity-wallet-v13.2.1.1-macos.dmg`](https://github.com/validitycoin/validity-wallet/releases/latest/download/validity-wallet-v13.2.1.1-macos.dmg) |
+| <img src="assets/platform-linux.svg" alt="platform Linux"> | x64, Ubuntu 20.04 or later, or equivalent | [`validity-wallet-v13.2.1.1-linux.zip`](https://github.com/validitycoin/validity-wallet/releases/latest/download/validity-wallet-v13.2.1.1-linux.zip) |
 
 
-## Security
+## What this repository does
+validity-lib provides shared code for working with Validity network data and wallet files. A library layer keeps common logic in one place, so the wallet and companion tools do not each implement their own versions of address handling, transaction parsing and file access. Validity uses proof of stake 3.0 with proof-of-stake voting (PoSV3) and a boosted proof-of-stake design, and the software line builds on Bitcoin Core 0.13.2 with newer patches.
 
-We're using Bitcore in production, as are [many others](http://bitcore.io#projects), but please use common sense when doing anything related to finances! We take no responsibility for your implementation decisions.
+The official desktop app is Validity Wallet, which runs on Windows, macOS and Linux, keeps keys in wallet.dat on your computer and downloads and verifies the Validity chain itself. Holders use the wallet to receive and send VAL, stake from their own wallet, swap VAL to USDT and send money to a bank account. The companion app on this page is that official wallet. The library in this repository supports the tooling around it and does not ask users to share a password or a private key.
 
-If you find a security issue, please email security@bitpay.com.
+The coin moved from Radium (RADS) to Validity (VAL) at a 1:1 rate, announced on 21-22 December 2020. The current desktop release is v13.2.1.1.
 
-## Contributing
+## Who uses it
+Developers use validity-lib when they build a Validity tool that must read network data or a wallet file in the same way as the official client. Wallet teams use it to keep parsing and address logic consistent between components. Integrators use it to prepare data for an explorer, a server or an internal report without reimplementing the network rules.
 
-Please send pull requests for bug fixes, code optimization, and ideas for improvement. For more information on how to contribute, please refer to our [CONTRIBUTING](https://github.com/bitpay/bitcore-lib/blob/master/CONTRIBUTING.md) file.
+End users do not install the library on its own. They install the companion Validity Wallet desktop app, which brings the full-node client, staking, the swap screen and the wallet file together in one program. For a tool builder, the library is the shared layer that keeps address formats, transaction parsing and wallet file reading consistent with the desktop client.
 
-## Building the Browser Bundle
+## Setup
+To work with the library, start with the language runtime and build tools described in this repository for your platform. Pull the source, follow the build file for the package manager on your system and run the included checks before you connect a tool to live data. Keep a copy of any test wallet file separate from a wallet that holds real VAL.
 
-To build a bitcore-lib full bundle for the browser:
+For the companion wallet, install the current release from the official release page, let the chain sync finish and set a wallet password before you receive coins. Keep the wallet.dat backup on an offline drive.
 
-```sh
-gulp browser
-```
+When your tool reads a wallet file, use a copy for development and keep the real wallet.dat away from test runs. The library is here to read network data and wallet file formats, not to collect passwords or private keys. A wallet password protects the keys inside wallet.dat on the user's own computer, and no website or chat needs that password or a private key to read chain data.
 
-This will generate files named `bitcore-lib.js` and `bitcore-lib.min.js`.
+The same wallet.dat format works across the Windows, macOS and Linux builds of Validity Wallet. That makes a backup from one desktop readable on another after a restore, and it lets a developer test parsing on any platform with a copy of a real wallet file. Check the release tag and the SHA-256 value of the companion installer when you match a tool version to a wallet version, and update both sides together.
 
-You can also use our pre-generated files, provided for each release along with a PGP signature by one of the project's maintainers. To get them, checkout a release commit (for example, https://github.com/bitpay/bitcore-lib/commit/e33b6e3ba6a1e5830a079e02d949fce69ea33546 for v0.12.6).
+## Contents
+The repository groups the core modules for network data handling, wallet file access and shared data types, together with the build files and the documentation that describes the public interface. The package is designed to be included by other Validity tools rather than run as a graphical program. The official desktop app carries the banners, badges and release files on the main repository.
 
-To verify signatures, use the following PGP keys:
-- @braydonf: https://pgp.mit.edu/pks/lookup?op=get&search=0x9BBF07CAC07A276D `D909 EFE6 70B5 F6CC 89A3 607A 9BBF 07CA C07A 276D`
-- @gabegattis: https://pgp.mit.edu/pks/lookup?op=get&search=0x441430987182732C `F3EA 8E28 29B4 EC93 88CB  B0AA 4414 3098 7182 732C`
-- @kleetus: https://pgp.mit.edu/pks/lookup?op=get&search=0x33195D27EF6BDB7F `F8B0 891C C459 C197 65C2 5043 3319 5D27 EF6B DB7F`
-- @matiu: https://pgp.mit.edu/pks/lookup?op=get&search=0x9EDE6DE4DE531FAC `25CE ED88 A1B1 0CD1 12CD  4121 9EDE 6DE4 DE53 1FAC`
+Keep the package version aligned with the wallet release you support. When the wallet moves to a new release tag, update the library build and rerun the checks against a copy of a wallet file created on the previous version. Record which release tag each tool targets, so a support answer matches the file a user actually runs.
 
+The guides in the Validity hubs link the same release files for all three desktop systems. They cover setup, backups, staking, sync repairs and the swap and explorer tasks that use the data layer this library supports.
 
-## Development & Tests
+## Documentation and license
+The main documentation for end users is the Validity Wallet README at <a href="https://github.com/validitycoin/validity-wallet">validitycoin/validity-wallet</a>. The companion app downloads are listed in the download block above, and every release file is published with its SHA-256 value on the <a href="https://github.com/validitycoin/validity-wallet/releases/latest">release page</a>.
 
-```sh
-git clone https://github.com/bitpay/bitcore-lib
-cd bitcore-lib
-npm install
-```
-
-Run all the tests:
-
-```sh
-gulp test
-```
-
-You can also run just the Node.js tests with `gulp test:node`, just the browser tests with `gulp test:browser`
-or create a test coverage report (you can open `coverage/lcov-report/index.html` to visualize it) with `gulp coverage`.
-
-## License
-
-Code released under [the MIT license](https://github.com/bitpay/bitcore-lib/blob/master/LICENSE).
-
-Copyright 2013-2015 BitPay, Inc. Bitcore is a trademark maintained by BitPay, Inc.
+The Validity Wallet desktop app is free and open source under the MIT licence, and the full licence text sits in the main repository. For wallet tasks in plain words, start with the <a href="https://github.com/validitycoin/validity-wallet-guide">Validity Wallet guide hub</a> and the <a href="https://github.com/validitycoin/validity-core-help">Validity Core help hub</a>.
